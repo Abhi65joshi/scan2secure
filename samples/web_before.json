@@ -1,0 +1,54 @@
+{
+  "endpoints": [
+    {
+      "port": 80,
+      "scheme": "http",
+      "url": "http://192.168.56.101:80/",
+      "reachable": true,
+      "status": 302,
+      "headers": {
+        "server": "Apache/2.4.53 (Win64) OpenSSL/1.1.1n PHP/8.1.5",
+        "x-powered-by": "PHP/8.1.5",
+        "content-type": "text/html; charset=UTF-8"
+      },
+      "redirect_to_https": false,
+      "trace_enabled": true,
+      "allow": "GET,POST,OPTIONS,HEAD,TRACE",
+      "exposed": [
+        {
+          "path": "/dashboard/phpinfo.php",
+          "what": "phpinfo() page (full server/PHP configuration)",
+          "severity": "medium"
+        }
+      ],
+      "listings": [
+        "/img/"
+      ]
+    },
+    {
+      "port": 443,
+      "scheme": "https",
+      "url": "https://192.168.56.101:443/",
+      "reachable": true,
+      "status": 302,
+      "headers": {
+        "server": "Apache/2.4.53 (Win64) OpenSSL/1.1.1n PHP/8.1.5",
+        "x-powered-by": "PHP/8.1.5",
+        "content-type": "text/html; charset=UTF-8"
+      },
+      "redirect_to_https": false,
+      "trace_enabled": true,
+      "allow": "GET,POST,OPTIONS,HEAD,TRACE",
+      "exposed": [
+        {
+          "path": "/dashboard/phpinfo.php",
+          "what": "phpinfo() page (full server/PHP configuration)",
+          "severity": "medium"
+        }
+      ],
+      "listings": [
+        "/img/"
+      ]
+    }
+  ]
+}

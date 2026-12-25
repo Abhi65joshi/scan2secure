@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" args="sample data" start="1795377900">
+<host><status state="up"/><address addr="192.168.56.101" addrtype="ipv4"/>
+<ports>
+<port protocol="tcp" portid="135"><state state="open"/><service name="msrpc" product="Microsoft Windows RPC"/></port>
+<port protocol="tcp" portid="139"><state state="open"/><service name="netbios-ssn" product="Microsoft Windows netbios-ssn"/></port>
+<port protocol="tcp" portid="445"><state state="open"/><service name="microsoft-ds" product="Microsoft Windows 7 - 10 microsoft-ds"/></port>
+<port protocol="tcp" portid="3389"><state state="open"/><service name="ms-wbt-server" product="Microsoft Terminal Services"/>
+<script id="rdp-enum-encryption" output="&#xa;  Security layer&#xa;    CredSSP (NLA): SUCCESS&#xa;    CredSSP with Early User Auth: SUCCESS&#xa;    Native RDP: SUCCESS&#xa;    SSL: SUCCESS&#xa;"/></port>
+<port protocol="tcp" portid="5357"><state state="open"/><service name="http" product="Microsoft HTTPAPI httpd" version="2.0"/></port>
+<port protocol="tcp" portid="5985"><state state="open"/><service name="http" product="Microsoft HTTPAPI httpd" version="2.0"/></port>
+<port protocol="tcp" portid="80"><state state="open"/><service name="http" product="Apache httpd" version="2.4.53"/><script id="http-title" output="Welcome to XAMPP"/></port>
+<port protocol="tcp" portid="443"><state state="open"/><service name="http" product="Apache httpd" version="2.4.53" tunnel="ssl"/><script id="ssl-enum-ciphers" output="&#10;  TLSv1.0:&#10;    ciphers:&#10;      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA (ecdh_x25519) - F&#10;      TLS_DHE_RSA_WITH_AES_256_CBC_SHA (dh 1024) - F&#10;      TLS_RSA_WITH_IDEA_CBC_SHA (rsa 1024) - F&#10;    warnings:&#10;      64-bit block cipher IDEA vulnerable to SWEET32 attack&#10;      Insecure certificate signature (SHA1), score capped at F&#10;  TLSv1.1:&#10;    ciphers:&#10;      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA (ecdh_x25519) - F&#10;      TLS_DHE_RSA_WITH_AES_256_CBC_SHA (dh 1024) - F&#10;    warnings:&#10;      Insecure certificate signature (SHA1), score capped at F&#10;  TLSv1.2:&#10;    ciphers:&#10;      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (ecdh_x25519) - F&#10;      TLS_DHE_RSA_WITH_AES_256_GCM_SHA384 (dh 1024) - F&#10;    warnings:&#10;      Insecure certificate signature (SHA1), score capped at F&#10;  TLSv1.3:&#10;    ciphers:&#10;      TLS_AKE_WITH_AES_256_GCM_SHA384 (ecdh_x25519) - A&#10;  least strength: F"/><script id="ssl-dh-params" output="&#10;  VULNERABLE:&#10;  Diffie-Hellman Key Exchange Insufficient Group Strength&#10;    State: VULNERABLE&#10;    Check results:&#10;      WEAK DH GROUP 1&#10;            Cipher Suite: TLS_DHE_RSA_WITH_AES_256_CBC_SHA&#10;            Modulus Type: Safe prime&#10;            Modulus Source: RFC2409/Oakley Group 2&#10;            Modulus Length: 1024&#10;            Generator Length: 8&#10;            Public Key Length: 1024"/><script id="ssl-cert" output="Subject: commonName=localhost&#10;Issuer: commonName=localhost&#10;Public Key type: rsa&#10;Public Key bits: 1024&#10;Signature Algorithm: sha1WithRSAEncryption&#10;Not valid before: 2009-11-10T23:48:47&#10;Not valid after:  2019-11-08T23:48:47&#10;MD5:   a0a4 4cc9 9e84 b26f 9e63 9f9e d229 dee0"/></port>
+</ports>
+<hostscript>
+<script id="smb-protocols" output="&#xa;  dialects: &#xa;    NT LM 0.12 (SMBv1) [dangerous, but default]&#xa;    2:0:2&#xa;    2:1:0&#xa;    3:0:0&#xa;    3:1:1"/>
+<script id="smb2-security-mode" output="&#xa;  3:1:1: &#xa;    Message signing enabled but not required"/>
+<script id="smb-vuln-ms17-010" output="&#xa;  VULNERABLE:&#xa;  Remote Code Execution vulnerability in Microsoft SMBv1 servers (ms17-010)&#xa;    State: VULNERABLE&#xa;    IDs:  CVE:CVE-2017-0143"/>
+<script id="smb-os-discovery" output="&#xa;  OS: Windows 10 Pro 14393 (Windows 10 Pro 6.3)"/>
+</hostscript>
+</host></nmaprun>

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# scan results describe real machines, so they stay out of the repository
+/results/
+/audit*.json
+/compare.html
+.DS_Store
+*.pem

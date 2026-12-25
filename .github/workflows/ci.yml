@@ -1,0 +1,41 @@
+name: tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+  # Audits a throwaway Windows machine, applies fixes, audits it again and checks that they worked
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Audit, harden, audit again
+        shell: powershell
+        run: |
+          $fixes = 'HOST-LLMNR,HOST-AUTORUN,HOST-PSLOG,HOST-AUDIT,HOST-PWLEN,HOST-LOCKOUT'
+          .\windows\win_audit.ps1 -OutFile before.json
+          .\windows\win_harden.ps1 -Only $fixes
+          .\windows\win_harden.ps1 -Only $fixes -Apply -NoRestorePoint
+          .\windows\win_audit.ps1 -OutFile after.json
+          python tests\check_windows_hardening.py before.json after.json
+          exit $LASTEXITCODE

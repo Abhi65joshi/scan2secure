@@ -1,0 +1,43 @@
+{
+  "endpoints": [
+    {
+      "port": 80,
+      "scheme": "http",
+      "url": "http://192.168.56.101:80/",
+      "reachable": true,
+      "status": 301,
+      "headers": {
+        "server": "Apache",
+        "content-type": "text/html; charset=UTF-8",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "content-security-policy": "default-src 'self'"
+      },
+      "redirect_to_https": true,
+      "trace_enabled": false,
+      "allow": "GET,POST,OPTIONS,HEAD",
+      "exposed": [],
+      "listings": []
+    },
+    {
+      "port": 443,
+      "scheme": "https",
+      "url": "https://192.168.56.101:443/",
+      "reachable": true,
+      "status": 302,
+      "headers": {
+        "server": "Apache",
+        "content-type": "text/html; charset=UTF-8",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "content-security-policy": "default-src 'self'",
+        "strict-transport-security": "max-age=31536000"
+      },
+      "redirect_to_https": false,
+      "trace_enabled": false,
+      "allow": "GET,POST,OPTIONS,HEAD",
+      "exposed": [],
+      "listings": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+ "ComputerName": "WIN10-LAB",
+ "OSCaption": "Microsoft Windows 10 Pro",
+ "OSBuild": "14393",
+ "CollectedAt": "2026-11-22T21:00:00",
+ "IsAdmin": true,
+ "Firewall": [
+  {
+   "Name": "Domain",
+   "Enabled": true
+  },
+  {
+   "Name": "Private",
+   "Enabled": true
+  },
+  {
+   "Name": "Public",
+   "Enabled": true
+  }
+ ],
+ "Defender": {
+  "AntivirusEnabled": true,
+  "RealTimeProtectionEnabled": true,
+  "SignatureAgeDays": 0,
+  "TamperProtected": true
+ },
+ "LastHotfixDays": 0,
+ "LastHotfixId": "KB5048652",
+ "SMB1Enabled": false,
+ "SMBSigningRequired": true,
+ "UACEnabled": true,
+ "GuestEnabled": false,
+ "MinPasswordLength": 12,
+ "LockoutThreshold": 5,
+ "RDPEnabled": true,
+ "RDPNLA": true,
+ "AutoRunDisabled": true,
+ "LLMNRDisabled": true,
+ "PSv2Enabled": false,
+ "ScriptBlockLogging": true,
+ "LogonAuditing": true,
+ "BitLockerOn": false,
+ "LocalAdminCount": 2,
+ "LocalAdmins": [
+  "WIN10-LAB\\Administrator",
+  "WIN10-LAB\\student"
+ ]
+}

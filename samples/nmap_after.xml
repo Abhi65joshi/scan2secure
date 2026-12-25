@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" args="sample data" start="1795381500">
+<host><status state="up"/><address addr="192.168.56.101" addrtype="ipv4"/>
+<ports>
+<port protocol="tcp" portid="3389"><state state="open"/><service name="ms-wbt-server" product="Microsoft Terminal Services"/>
+<script id="rdp-enum-encryption" output="&#xa;  Security layer&#xa;    CredSSP (NLA): SUCCESS&#xa;    CredSSP with Early User Auth: SUCCESS&#xa;"/></port>
+<port protocol="tcp" portid="80"><state state="open"/><service name="http" product="Apache httpd" version="2.4.53"/><script id="http-title" output="Welcome to XAMPP"/></port>
+<port protocol="tcp" portid="443"><state state="open"/><service name="http" product="Apache httpd" version="2.4.53" tunnel="ssl"/><script id="ssl-enum-ciphers" output="&#10;  TLSv1.2:&#10;    ciphers:&#10;      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (ecdh_x25519) - A&#10;      TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (ecdh_x25519) - A&#10;      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (ecdh_x25519) - A&#10;    cipher preference: server&#10;  TLSv1.3:&#10;    ciphers:&#10;      TLS_AKE_WITH_AES_256_GCM_SHA384 (ecdh_x25519) - A&#10;      TLS_AKE_WITH_CHACHA20_POLY1305_SHA256 (ecdh_x25519) - A&#10;    cipher preference: server&#10;  least strength: A"/><script id="ssl-cert" output="Subject: commonName=localhost&#10;Issuer: commonName=localhost&#10;Public Key type: rsa&#10;Public Key bits: 2048&#10;Signature Algorithm: sha256WithRSAEncryption&#10;Not valid before: 2026-11-22T10:00:00&#10;Not valid after:  2027-11-22T10:00:00&#10;MD5:   1b2c 3d4e 5f60 7182 93a4 b5c6 d7e8 f901"/></port>
+</ports>
+</host></nmaprun>
