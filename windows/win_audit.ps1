@@ -80,7 +80,8 @@ if ($guest) { $r.GuestEnabled = [bool]$guest.Enabled }
 foreach ($line in (net accounts 2>$null)) {
     if ($line -match '^Minimum password length:\s*(\d+)') { $r.MinPasswordLength = [int]$Matches[1] }
     if ($line -match '^Lockout threshold:\s*(\S+)') {
-        $r.LockoutThreshold = if ($Matches[1] -match '^\d+$') { [int]$Matches[1] } else { 0 }   # "Never" = 0
+        $value = $Matches[1]                             # keep it: the next -match overwrites $Matches
+        $r.LockoutThreshold = if ($value -match '^\d+$') { [int]$value } else { 0 }   # "Never" = 0
     }
 }
 $adm = Get-LocalGroupMember -SID 'S-1-5-32-544'
@@ -98,8 +99,11 @@ $r.LLMNRDisabled      = ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\
 $r.ScriptBlockLogging = ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging' 'EnableScriptBlockLogging') -eq 1)
 
 if ($isAdmin) {
-    $f = Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root
-    if ($f) { $r.PSv2Enabled = ($f.State -eq 'Enabled') }
+    # Newer Windows versions no longer contain PowerShell v2, so look in the full list: not listed = not installed
+    $features = Get-WindowsOptionalFeature -Online
+    if ($features) {
+        $r.PSv2Enabled = [bool]($features | Where-Object { $_.FeatureName -eq 'MicrosoftWindowsPowerShellV2Root' -and $_.State -eq 'Enabled' })
+    }
     $ap = auditpol /get /subcategory:"Logon" 2>$null | Out-String
     if ($LASTEXITCODE -eq 0) { $r.LogonAuditing = ($ap -match 'Success and Failure') }
     $bl = Get-BitLockerVolume -MountPoint $env:SystemDrive

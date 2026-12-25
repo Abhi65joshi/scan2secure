@@ -1,7 +1,7 @@
 # Scan2Secure: Scan · Score · Fix · Verify
 
 [![tests](https://github.com/Abhi65joshi/scan2secure/actions/workflows/ci.yml/badge.svg)](https://github.com/Abhi65joshi/scan2secure/actions/workflows/ci.yml)
-![python](https://img.shields.io/badge/python-3.9%2B-blue) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen) ![license](https://img.shields.io/badge/license-MIT-green)
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen) ![license](https://img.shields.io/badge/license-MIT-green)
 
 Automated vulnerability assessment and hardening for Windows machines.
 
@@ -30,7 +30,7 @@ see all of it.*
 
 ## 1. Setup
 
-**Scanner** — any machine with Python 3.9+ and Nmap. No Python packages are needed.
+**Scanner** — any machine with Python 3.10+ and Nmap. No Python packages are needed.
 - Kali / Linux: Nmap is preinstalled on Kali (`sudo apt install nmap` elsewhere).
 - Windows: install Nmap (with Npcap) from https://nmap.org/download and Python from python.org.
 
