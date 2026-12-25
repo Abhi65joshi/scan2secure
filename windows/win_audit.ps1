@@ -99,10 +99,10 @@ $r.LLMNRDisabled      = ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\
 $r.ScriptBlockLogging = ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging' 'EnableScriptBlockLogging') -eq 1)
 
 if ($isAdmin) {
-    # Newer Windows versions no longer contain PowerShell v2, so look in the full list: not listed = not installed
-    $features = Get-WindowsOptionalFeature -Online
-    if ($features) {
-        $r.PSv2Enabled = [bool]($features | Where-Object { $_.FeatureName -eq 'MicrosoftWindowsPowerShellV2Root' -and $_.State -eq 'Enabled' })
+    $f = Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root -ErrorVariable problem
+    if ($f) { $r.PSv2Enabled = ($f.State -eq 'Enabled') }
+    elseif ($problem | Where-Object { $_.Exception.HResult -eq 0x800F080C -or "$_" -match 'is unknown' }) {
+        $r.PSv2Enabled = $false                          # "unknown feature": this Windows version no longer contains it
     }
     $ap = auditpol /get /subcategory:"Logon" 2>$null | Out-String
     if ($LASTEXITCODE -eq 0) { $r.LogonAuditing = ($ap -match 'Success and Failure') }
